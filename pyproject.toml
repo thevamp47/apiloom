@@ -1,0 +1,58 @@
+[build-system]
+requires = ['setuptools>=45', 'wheel', 'setuptools_scm[toml]>=6.2']
+build-backend = 'setuptools.build_meta'
+
+[project]
+name = 'apiloom'
+version = '0.1.0'
+description = 'Weave multiple API responses into unified data structures with automatic field mapping and conflict resolution'
+readme = 'README.md'
+requires-python = '>=3.8'
+license = {text = 'MIT'}
+authors = [
+    {name = 'Your Name', email = 'you@example.com'}
+]
+keywords = ['api', 'aggregation', 'data-mapping', 'integration']
+classifiers = [
+    'Development Status :: 3 - Alpha',
+    'Intended Audience :: Developers',
+    'License :: OSI Approved :: MIT License',
+    'Programming Language :: Python :: 3',
+    'Programming Language :: Python :: 3.8+',
+]
+
+dependencies = [
+    'requests>=2.28.0',
+    'pyyaml>=6.0',
+    'pydantic>=1.10.0',
+]
+
+[project.optional-dependencies]
+dev = [
+    'pytest>=7.0',
+    'pytest-cov>=4.0',
+    'black>=22.0',
+    'flake8>=4.0',
+    'mypy>=0.990',
+]
+
+[project.urls]
+Homepage = 'https://github.com/yourusername/apiloom'
+Documentation = 'https://apiloom.readthedocs.io'
+Repository = 'https://github.com/yourusername/apiloom.git'
+Issues = 'https://github.com/yourusername/apiloom/issues'
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311']
+
+[tool.mypy]
+python_version = '3.8'
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+minversion = '7.0'
+testpaths = ['tests']
+addopts = '--cov=src/apiloom --cov-report=term-missing'
